@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Motivational Quotes - Sky Blue Theme</title>
+
+    <style>
+        /* Default Light Mode (Sky Blue) */
+        :root {
+            --bg: #e8f6ff;          /* light sky blue background */
+            --box-bg: #ffffff;      /* white quote box */
+            --text: #1a3c57;        /* deep sky blue text */
+            --button-bg: #4da3ff;   /* sky blue button */
+            --button-hover: #1e8aff; /* darker sky blue */
+        }
+
+        /* Dark Mode */
+        .dark {
+            --bg: #0b1e2d;
+            --box-bg: #132a3c;
+            --text: #d8ecff;
+            --button-bg: #4da3ff;
+            --button-hover: #3b8be0;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: 0.3s ease;
+        }
+
+        .box {
+            width: 420px;
+            background: var(--box-bg);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            animation: fade 0.5s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        #quote {
+            font-size: 18px;
+            color: var(--text);
+            margin: 20px 0;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--button-hover);
+        }
+
+        .toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--button-bg);
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toggle" onclick="toggleMode()">Toggle Mode</div>
+
+    <div class="box">
+        <h2>💙 Sky Blue Motivation 💙</h2>
+
+        <p id="quote">Click the button to get a quote!</p>
+
+        <button onclick="newQuote()">New Quote</button>
+    </div>
+
+    <script>
+        const quotes = [
+            "Believe in yourself. You are stronger than you think.",
+            "Small steps every day lead to big results.",
+            "Your only limit is your mind.",
+            "Success doesn’t come from what you do occasionally, it comes from what you do consistently.",
+            "Discipline is choosing what you want most over what you want now.",
+            "Great things never come from comfort zones.",
+            "Every expert was once a beginner.",
+            "Focus on progress, not perfection.",
+            "Dream big. Start small. Act now.",
+            "You are capable of amazing things."
+        ];
+
+        function newQuote() {
+            let random = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quote").innerText = quotes[random];
+        }
+
+        function toggleMode() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+</body>
+</html>

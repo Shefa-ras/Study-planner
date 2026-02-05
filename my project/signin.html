@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In / Sign Up - Smart Study Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to right, #c3f0fc, #e0f7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 400px;
+    max-width: 90%;
+    overflow: hidden;
+    position: relative;
+}
+
+.toggle-btns {
+    display: flex;
+}
+
+.toggle-btns button {
+    flex: 1;
+    padding: 15px 0;
+    border: none;
+    background: #f0f6ff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-btns button.active {
+    background: #1e3a8a;
+    color: white;
+    font-weight: bold;
+}
+
+.toggle-btns button:hover {
+    background: #d0e8ff;
+}
+
+.forms-wrapper {
+    position: relative;
+    height: 360px; /* Enough height for messages */
+}
+
+form {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s ease;
+    background: white;
+    border-radius: 0 0 20px 20px;
+}
+
+form input {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+form button {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #1e3a8a;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+form button:hover {
+    transform: scale(1.05);
+}
+
+#signinForm {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+#signupForm {
+    left: 100%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Success Message */
+.success-msg {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="toggle-btns">
+        <button id="signinBtn" class="active">Sign In</button>
+        <button id="signupBtn">Sign Up</button>
+    </div>
+
+    <div class="forms-wrapper">
+        <!-- Sign In Form -->
+        <form id="signinForm">
+            <div class="success-msg" id="signinSuccess"></div>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm">
+            <div class="success-msg" id="signupSuccess">Registration Successful! Please Sign In.</div>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Toggle between Sign In and Sign Up
+const signinBtn = document.getElementById('signinBtn');
+const signupBtn = document.getElementById('signupBtn');
+const signinForm = document.getElementById('signinForm');
+const signupForm = document.getElementById('signupForm');
+const signupSuccess = document.getElementById('signupSuccess');
+
+signinBtn.addEventListener('click', () => {
+    signinBtn.classList.add('active');
+    signupBtn.classList.remove('active');
+    signinForm.style.left = '0';
+    signinForm.style.opacity = '1';
+    signinForm.style.zIndex = '2';
+    signupForm.style.left = '100%';
+    signupForm.style.opacity = '0';
+    signupForm.style.zIndex = '1';
+});
+
+signupBtn.addEventListener('click', () => {
+    signupBtn.classList.add('active');
+    signinBtn.classList.remove('active');
+    signupForm.style.left = '0';
+    signupForm.style.opacity = '1';
+    signupForm.style.zIndex = '2';
+    signinForm.style.left = '-100%';
+    signinForm.style.opacity = '0';
+    signinForm.style.zIndex = '1';
+});
+
+// Simulated Sign Up
+signupForm.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent actual submission
+    signupSuccess.style.display = 'block';
+    // Optionally clear form fields
+    signupForm.reset();
+});
+
+// Sign In redirects to homepage
+signinForm.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent actual submission
+    // Here you can validate credentials if backend is connected
+    window.location.href = "planner/plan.html"; // Replace with your homepage
+});
+</script>
+
+</body>
+</html>

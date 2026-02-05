@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Study Schedule Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Study Schedule Planner</h1>
+  </header>
+
+  <main class="container">
+    <!-- Left Section -->
+    <section class="card left">
+      <h2>📚 Add a Subject</h2>
+      <form id="subjectForm" onsubmit="return false;">
+        <div class="form-row">
+          <input id="subjectName" type="text" placeholder="Subject Name" required>
+          <input id="creditHour" type="number" placeholder="Credit Hour" min="1" required class="small">
+          <input id="difficulty" type="number" placeholder="Difficulty 1-10" min="1" max="10" required class="small">
+          <input id="Segment" type="number" placeholder="Segment / Priority" min="1" required class="small">
+          <input id="examDate" type="date" required class="small">
+          <button id="addBtn" type="button">Add</button>
+        </div>
+        <div class="note">*Difficulty and Segment combination must be unique for each subject.</div>
+      </form>
+
+      <h3>🗂 Subjects</h3>
+      <div class="table-container">
+        <table id="subjectTable">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Credit</th>
+              <th>Diff</th>
+              <th>Segment</th>
+              <th>Exam</th>
+              <th>Days Left</th>
+              <th>Progress</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="planner-controls">
+        <input id="dailyHours" type="number" placeholder="Daily Study Hours" min="1">
+        <button id="generateBtn">Generate Plan</button>
+        <button id="clearBtn" class="secondary">Clear All</button>
+        <button id="showAlgo" class="secondary">How it works</button>
+        <button id="printBtn" class="secondary">Print</button>
+        <button id="themeToggle" class="secondary">🌙 Dark</button>
+      </div>
+
+      <div id="planOutput"></div>
+
+      <!-- Timeline Section -->
+      <div id="timelineOutput">
+        <h3>🕒 Daily Study Timeline</h3>
+        <div class="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- Right Section -->
+    <aside class="card right">
+      <div class="box">
+        <h3>📊 Distribution Chart</h3>
+        <canvas id="chartCanvas" width="300" height="260"></canvas>
+      </div>
+
+      <div class="box">
+        <h3>ℹ️ Notes</h3>
+        <p class="small-muted">This planner automatically distributes your daily study hours based on credit, difficulty, and segment priority.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal -->
+  <div id="algoModal" class="modal">
+    <div class="modal-card">
+      <button class="close" id="closeModal">✕</button>
+      <h3>Algorithm Explanation</h3>
+      <p>Subjects are sorted by credit (desc), difficulty (asc if same credit), then Segment (desc if same difficulty), then exam date (asc). 
+      Study hours are distributed proportionally using weighted allocation: weight = credit/difficulty. Progress is tracked, and visualization updates accordingly.</p>
+    </div>
+  </div>
+
+  <footer></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
